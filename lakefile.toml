@@ -1,0 +1,30 @@
+name = "GarrabrantPakCatalan"
+defaultTargets = ["GarrabrantPakCatalan", "GarrabrantPakCatalanTests"]
+testDriver = "GarrabrantPakCatalanTests"
+lintDriver = "batteries/runLinter"
+lintDriverArgs = ["--no-build", "GarrabrantPakCatalan"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+weak.linter.mathlibStandardSet = true
+# Mathlib requires per-file copyright blocks; this project uses its root LICENSE.
+weak.linter.style.header = false
+
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "GarrabrantPakCatalan"
+
+# Build-time regression checks and axiom snapshots; `lake test`.
+[[lean_lib]]
+name = "GarrabrantPakCatalanTests"

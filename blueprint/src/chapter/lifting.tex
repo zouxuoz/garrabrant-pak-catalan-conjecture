@@ -1,0 +1,103 @@
+\section{The Multi-Denominator Numerator Lifting Lemma}\label{sec:lifting}
+
+For $Q\in\Z[z_1,\dots,z_k]$, write $\supp(Q)\subseteq\N^k$ for the exponents
+with nonzero coefficient and $\Newt(Q)=\operatorname{conv}_\R(\supp(Q))$ for its
+Newton polytope. Because $\supp(Q)\subseteq\N^k$ is finite and rational, a
+lattice point $b\in\N^k$ lies in $\Newt(Q)$ if and only if there exist an
+integer $D\ge 1$ and $f_1,\dots,f_D\in\supp(Q)$ with $Db=\sum_{r=1}^D f_r$.
+
+For a prime $p$ and $F\in\F_p\fps{z_1,\dots,z_k}$, define the all-zero
+multivariate Cartier operator by
+\[
+  (\Lambda_0 F)(z) \;=\; \sum_{s\in\N^k} ([z^{ps}]F)\,z^s.
+\]
+Then $[z^{m\one}]\Lambda_0 F = [z^{pm\one}]F$ and
+$\Lambda_0(A(z)\,B(z^p)) = (\Lambda_0 A)(z)\,B(z)$. If $P,Q\in\Z[z_1,\dots,z_k]$
+satisfy $Q(0)=1$, then $Q(z)^p=Q(z^p)$ in $\F_p[z_1,\dots,z_k]$, so
+$P/Q = (P Q^{p-1})/Q(z^p)$ in $\F_p\fps{z_1,\dots,z_k}$ and hence
+\begin{equation}\label{eq:cartier}
+  \Lambda_0(P/Q) \;=\; \frac{\Lambda_0(P Q^{p-1})}{Q} \qquad \text{in }\F_p\fps{z_1,\dots,z_k}.
+\end{equation}
+
+\begin{lemma}[Newton polytope support trapping]\label{lem:newton-trap}
+\lean{GarrabrantPakCatalan.InNewtonPolytope,GarrabrantPakCatalan.inNewtonPolytope_iff_mem_convexHull,GarrabrantPakCatalan.finite_inNewtonPolytope,GarrabrantPakCatalan.newton_support_trapping}\leanok
+Let $P,Q\in\Z[z_1,\dots,z_k]$ satisfy $Q(0)=1$. Then $\Newt(Q)\cap\N^k$ is
+finite, and there exists $P_{\max}\in\N$ such that for every integer
+$p\ge P_{\max}$ and every $b\in\N^k$, if $[z^{pb}](P Q^{p-1})\ne 0$ then
+$b\in\Newt(Q)\cap\N^k$.
+\end{lemma}
+
+\begin{proof}\leanok
+If $[z^{pb}](P Q^{p-1})\ne 0$, then
+\[
+  pb \;=\; \alpha + \sum_{r=1}^{p-1}\beta_r
+\]
+for some $\alpha\in\supp(P)$ and $\beta_1,\dots,\beta_{p-1}\in\supp(Q)$.
+In every coordinate $j$, this gives
+$b_j \le \max_{\alpha\in\supp(P)}\alpha_j + \max_{\beta\in\supp(Q)}\beta_j$,
+so $b$ lies in a fixed finite box $\mathcal{B}_0\subset\N^k$.
+
+Since $Q(0)=1$, $\Newt(Q)$ is nonempty and compact. For each of the finitely
+many $b\in\mathcal{B}_0\setminus\Newt(Q)$, Hahn--Banach separation yields a
+linear functional $\ell_b:\R^k\to\R$ and $\delta_b>0$ such that
+$\ell_b(b)\ge\ell_b(\beta)+\delta_b$ for all $\beta\in\supp(Q)$. Applying
+$\ell_b$ to $pb=\alpha+\sum_{r=1}^{p-1}\beta_r$ gives
+\[
+  (p-1)\,\delta_b \;\le\; \ell_b(\alpha) - \ell_b(b),
+\]
+bounding $p$ uniformly over $(\mathcal{B}_0\setminus\Newt(Q))\times\supp(P)$,
+regardless of $\dim\Newt(Q)$.
+\end{proof}
+
+For $Q\in\Z[z_1,\dots,z_k]$ with $Q(0)=1$ and $b\in\N^k$, define the integer
+column sequence
+\[
+  W_{Q,b}(m) \;=\; [z^{m\one}]\bigl(z^b Q(z)^{-1}\bigr)
+  \;=\; \begin{cases}
+    [z^{m\one-b}]\,Q(z)^{-1} & \text{if } b\le m\one \text{ coordinatewise}, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+
+\begin{lemma}[Multi-denominator numerator lifting]\label{lem:lifting}
+\lean{GarrabrantPakCatalan.cartier0,GarrabrantPakCatalan.invShiftCol,GarrabrantPakCatalan.numerator_lifting_lemma}\leanok
+\uses{lem:newton-trap}
+Let $I$ be finite, let $P_i,Q_i\in\Z[z_1,\dots,z_k]$ with $Q_i(0)=1$ ($i\in I$),
+and let $a,e:\N\to\Z$ and $N_0\in\N$ satisfy
+$a_n = \sum_{i\in I}[z^{n\one}](P_i/Q_i)$ for all $n\ge N_0$ together with
+$a_{pm}\equiv e_m\pmod p$ for all $m\ge 1$ and infinitely many primes $p$.
+Then there exist rationals $\alpha_{i,b}\in\Q$, indexed by
+$C=\{(i,b): i\in I,\; b\in\Newt(Q_i)\cap\N^k\}$, such that
+\[
+  e_m \;=\; \sum_{(i,b)\in C} \alpha_{i,b}\,W_{Q_i,b}(m) \qquad \text{for all } m\ge 1.
+\]
+\end{lemma}
+
+\begin{proof}\leanok
+View the finitely many integer sequences $v_c(m)=W_{Q_i,b}(m)$ ($c=(i,b)\in C$,
+$m\ge 1$) inside $\Q^{\N_{\ge 1}}$, and pick a maximal $\Q$-linearly independent
+subset $B\subseteq C$ of size $r=|B|$. Let $D_0\ge 1$ be a common denominator
+for the $\Q$-linear relations expressing every $v_c$ ($c\in C$) in terms of
+$\{v_{c'} : c'\in B\}$; for every prime $p\nmid D_0$, the reductions
+$(v_c\bmod p)_{c\in C}$ lie in the $\F_p$-span of $(v_{c'}\bmod p)_{c'\in B}$.
+
+Suppose $e\notin\operatorname{span}_\Q\{v_c : c\in C\}$. Then
+$\{v_{c'}:c'\in B\}\cup\{e\}$ is $\Q$-linearly independent, so there exist
+$r+1$ indices $m_0,\dots,m_r\ge 1$ for which the $(r+1)\times(r+1)$ integer
+matrix $M$ with columns $v_{c'}$ ($c'\in B$) and $e$ evaluated at
+$m_0,\dots,m_r$ has nonzero determinant $\Delta=\det(M)\in\Z\setminus\{0\}$.
+
+Choose a prime $p$ from the hypothesis satisfying $p\ge N_0$,
+$p\ge\max_{i\in I}P_{\max}(P_i,Q_i)$ from \cref{lem:newton-trap}, $p\nmid D_0$,
+and $p\nmid\Delta$. Applying \eqref{eq:cartier} termwise for each $m\ge 1$
+gives, in $\F_p$,
+\[
+  e_m \;\equiv\; a_{pm}
+  \;\equiv\; \sum_{i\in I}[z^{m\one}]\frac{\Lambda_0(P_i Q_i^{p-1})}{Q_i}
+  \;=\; \sum_{(i,b)\in C} u^{(p)}_{i,b}\,W_{Q_i,b}(m) \pmod p,
+\]
+where $u^{(p)}_{i,b}=[z^{pb}](P_i Q_i^{p-1})\bmod p$, since no term outside $C$
+survives. Since $p\nmid D_0$, $e\bmod p$ lies in the $\F_p$-span of
+$(v_{c'}\bmod p)_{c'\in B}$, so $M\bmod p$ is singular and $p\mid\Delta$, a
+contradiction.
+\end{proof}

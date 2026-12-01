@@ -1,0 +1,49 @@
+\section{Lean 4 Declaration Map}\label{app:decls}
+
+Every theorem, lemma, and definition in this paper has been formalized in Lean~4
+(version \texttt{4.34.1} with Mathlib) with zero \texttt{sorry}s, zero custom
+axioms, and zero \texttt{native\_decide}. All statements match verbatim; several
+internal proofs take streamlined algebraic routes in Lean:
+\begin{itemize}
+  \item \texttt{Obstruction.CartierLift} proves convex-hull equivalence via
+        floor-rounding and pigeonhole, Newton support trapping via Dickson's
+        lemma, and the rational lift via fraction-free pivot elimination;
+  \item \texttt{Obstruction.MacMahon} proves MacMahon's Master Theorem by
+        first-edge recurrence and edge-subset induction via diagonal cofactors,
+        and deduces determinant support from $Q_V B_V = 1$;
+  \item \texttt{Obstruction.QueueInjection} builds the injected walk by
+        structural interleaving recursion.
+\end{itemize}
+
+\medskip
+{\small
+\noindent\begin{tabular}{@{}ll@{}}
+\toprule
+Paper reference & Lean 4 declaration (\texttt{GarrabrantPakCatalan.*}) \\
+\midrule
+\cref{def:nrational} & \texttt{nrationalStar}, \texttt{IsNRational}, \texttt{mainDiagonal}, \\
+                     & \texttt{IsNRationalDiagonal}, \texttt{IsEventuallyNRationalDiagonal} \\
+\cref{def:automaton} & \texttt{UnitAutomaton}, \texttt{Walk}, \texttt{walkCount}, \texttt{UnitAutomaton.series} \\
+\cref{thm:automaton} & \texttt{exists\_unitAutomaton\_of\_isNRational}, \\
+                     & \texttt{isNRational\_of\_unitAutomaton}, \texttt{isNRational\_iff\_exists\_unitAutomaton} \\
+\cref{lem:newton-trap} & \texttt{InNewtonPolytope}, \texttt{inNewtonPolytope\_iff\_mem\_convexHull}, \\
+                       & \texttt{finite\_inNewtonPolytope}, \texttt{newton\_support\_trapping} \\
+\cref{lem:lifting} & \texttt{cartier0}, \texttt{invShiftCol}, \texttt{numerator\_lifting\_lemma} \\
+\cref{lem:cramer} & \texttt{det\_one\_sub\_adjMatrix\_coeff\_zero}, \\
+                  & \texttt{walkCount\_eq\_coeff\_adjugate\_mul\_inv} \\
+\cref{lem:inclusion-exclusion} & \texttt{walkCount\_univ\_eq\_sum\_exactWalkCount}, \\
+                               & \texttt{exactWalkCount\_eq\_alternating\_sum} \\
+\cref{def:balanced-queue} & \texttt{BalancedQueue}, \texttt{BalancedQueue.weight}, \texttt{balancedQueueCount} \\
+\cref{thm:macmahon} & \texttt{macMahon\_balancedQueue} \\
+\cref{lem:det-support} & \texttt{det\_one\_sub\_adjMatrix\_support\_balanced} \\
+\cref{lem:filler} & \texttt{exists\_balancedQueue\_filler} \\
+\cref{lem:injection} & \texttt{last\_exit\_queue\_injection} \\
+\cref{lem:growth} & \texttt{exponential\_shift\_contradiction} \\
+\cref{thm:obstruction} & \texttt{not\_eventually\_nrational\_diagonal}, \texttt{not\_nrational\_diagonal} \\
+\cref{cor:applications} & \texttt{catalan\_not\_nrational\_diagonal}, \texttt{catalan\_not\_eventually\_nrational\_diagonal}, \\
+                        & \texttt{fussCatalan\_not\_eventually\_nrational\_diagonal}, \\
+                        & \texttt{ballot\_not\_eventually\_nrational\_diagonal}, \\
+                        & \texttt{motzkin\_not\_eventually\_nrational\_diagonal} \\
+\bottomrule
+\end{tabular}
+}

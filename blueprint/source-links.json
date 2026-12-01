@@ -1,0 +1,154 @@
+{
+  "GarrabrantPakCatalan.BalancedQueue": {
+    "line": 228,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.BalancedQueue.weight": {
+    "line": 244,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.InNewtonPolytope": {
+    "line": 222,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.IsEventuallyNRationalDiagonal": {
+    "line": 116,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.IsNRational": {
+    "line": 92,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.IsNRationalDiagonal": {
+    "line": 110,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.UnitAutomaton": {
+    "line": 127,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.UnitAutomaton.series": {
+    "line": 209,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.Walk": {
+    "line": 146,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.balancedQueueCount": {
+    "line": 305,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.ballot_not_eventually_nrational_diagonal": {
+    "line": 147,
+    "path": "GarrabrantPakCatalan/Corollaries/Ballot.lean"
+  },
+  "GarrabrantPakCatalan.cartier0": {
+    "line": 19,
+    "path": "GarrabrantPakCatalan/Obstruction/CartierLift.lean"
+  },
+  "GarrabrantPakCatalan.catalan_not_eventually_nrational_diagonal": {
+    "line": 115,
+    "path": "GarrabrantPakCatalan/Corollaries/FussCatalan.lean"
+  },
+  "GarrabrantPakCatalan.catalan_not_nrational_diagonal": {
+    "line": 124,
+    "path": "GarrabrantPakCatalan/Corollaries/FussCatalan.lean"
+  },
+  "GarrabrantPakCatalan.det_one_sub_adjMatrix_coeff_zero": {
+    "line": 19,
+    "path": "GarrabrantPakCatalan/Obstruction/MacMahon.lean"
+  },
+  "GarrabrantPakCatalan.det_one_sub_adjMatrix_support_balanced": {
+    "line": 661,
+    "path": "GarrabrantPakCatalan/Obstruction/MacMahon.lean"
+  },
+  "GarrabrantPakCatalan.exactWalkCount_eq_alternating_sum": {
+    "line": 90,
+    "path": "GarrabrantPakCatalan/Obstruction/MacMahon.lean"
+  },
+  "GarrabrantPakCatalan.exists_balancedQueue_filler": {
+    "line": 54,
+    "path": "GarrabrantPakCatalan/Obstruction/QueueInjection.lean"
+  },
+  "GarrabrantPakCatalan.exists_unitAutomaton_of_isNRational": {
+    "line": 459,
+    "path": "GarrabrantPakCatalan/Core/Automaton.lean"
+  },
+  "GarrabrantPakCatalan.exponential_shift_contradiction": {
+    "line": 329,
+    "path": "GarrabrantPakCatalan/Obstruction/QueueInjection.lean"
+  },
+  "GarrabrantPakCatalan.finite_inNewtonPolytope": {
+    "line": 125,
+    "path": "GarrabrantPakCatalan/Obstruction/CartierLift.lean"
+  },
+  "GarrabrantPakCatalan.fussCatalan_not_eventually_nrational_diagonal": {
+    "line": 90,
+    "path": "GarrabrantPakCatalan/Corollaries/FussCatalan.lean"
+  },
+  "GarrabrantPakCatalan.inNewtonPolytope_iff_mem_convexHull": {
+    "line": 401,
+    "path": "GarrabrantPakCatalan/Obstruction/CartierLift.lean"
+  },
+  "GarrabrantPakCatalan.invShiftCol": {
+    "line": 103,
+    "path": "GarrabrantPakCatalan/Obstruction/CartierLift.lean"
+  },
+  "GarrabrantPakCatalan.isNRational_iff_exists_unitAutomaton": {
+    "line": 491,
+    "path": "GarrabrantPakCatalan/Core/Automaton.lean"
+  },
+  "GarrabrantPakCatalan.isNRational_of_unitAutomaton": {
+    "line": 357,
+    "path": "GarrabrantPakCatalan/Core/Automaton.lean"
+  },
+  "GarrabrantPakCatalan.last_exit_queue_injection": {
+    "line": 294,
+    "path": "GarrabrantPakCatalan/Obstruction/QueueInjection.lean"
+  },
+  "GarrabrantPakCatalan.macMahon_balancedQueue": {
+    "line": 636,
+    "path": "GarrabrantPakCatalan/Obstruction/MacMahon.lean"
+  },
+  "GarrabrantPakCatalan.mainDiagonal": {
+    "line": 106,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.motzkin_not_eventually_nrational_diagonal": {
+    "line": 327,
+    "path": "GarrabrantPakCatalan/Corollaries/Motzkin.lean"
+  },
+  "GarrabrantPakCatalan.newton_support_trapping": {
+    "line": 188,
+    "path": "GarrabrantPakCatalan/Obstruction/CartierLift.lean"
+  },
+  "GarrabrantPakCatalan.not_eventually_nrational_diagonal": {
+    "line": 197,
+    "path": "GarrabrantPakCatalan/Obstruction/MainTheorem.lean"
+  },
+  "GarrabrantPakCatalan.not_nrational_diagonal": {
+    "line": 284,
+    "path": "GarrabrantPakCatalan/Obstruction/MainTheorem.lean"
+  },
+  "GarrabrantPakCatalan.nrationalStar": {
+    "line": 85,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.numerator_lifting_lemma": {
+    "line": 316,
+    "path": "GarrabrantPakCatalan/Obstruction/CartierLift.lean"
+  },
+  "GarrabrantPakCatalan.walkCount": {
+    "line": 197,
+    "path": "GarrabrantPakCatalan/Core/Defs.lean"
+  },
+  "GarrabrantPakCatalan.walkCount_eq_coeff_adjugate_mul_inv": {
+    "line": 248,
+    "path": "GarrabrantPakCatalan/Obstruction/MacMahon.lean"
+  },
+  "GarrabrantPakCatalan.walkCount_univ_eq_sum_exactWalkCount": {
+    "line": 63,
+    "path": "GarrabrantPakCatalan/Obstruction/MacMahon.lean"
+  }
+}

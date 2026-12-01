@@ -1,0 +1,61 @@
+\section{Proof of Corollary~B}\label{sec:applications}
+
+Each part of \cref{cor:applications} verifies hypotheses~(i)--(iii) of
+\cref{thm:obstruction} via Lucas's theorem \cite{Lucas1878} and elementary
+binomial identities.
+
+\begin{proof}[Proof of \cref{cor:applications}]\leanok
+\emph{(1) \& (2) Fuss--Catalan and Catalan numbers ($r\ge 2$).}
+We have $C_r(0)=1$; for $n\ge 1$, the identity
+$((r-1)n+1)\binom{rn}{n-1}=n\binom{rn}{n}$ and $\gcd((r-1)n+1,\,n)=1$ show that
+$C_r(n)$ is a positive integer satisfying
+$1\le C_r(n)\le\binom{rn}{n}\le 2^{rn}=(2^r)^n$ for all $n\ge 0$.
+Set $e_m=\binom{rm}{m}=((r-1)m+1)C_r(m)$. For every prime $p$ and $m\ge 1$,
+Lucas's theorem gives $\binom{rpm}{pm}\equiv\binom{rm}{m}\pmod p$ while
+$(r-1)pm+1\equiv 1\pmod p$, so
+\[
+  C_r(pm) \;\equiv\; ((r-1)pm+1)C_r(pm) \;=\; \binom{rpm}{pm} \;\equiv\; \binom{rm}{m} \;=\; e_m \pmod p.
+\]
+Since $e_m/C_r(m)=(r-1)m+1\to\infty$ for $r\ge 2$, \cref{thm:obstruction}
+applies, with $r=2$ giving the Catalan numbers $C_n=C_2(n)$.
+
+\medskip
+\noindent\emph{(3) Ballot differences ($k\ge 1$).}
+For $n\ge 1$, $1\le B_k(n)\le\binom{2n}{n}\le 4^n$. Set $e_m=\binom{2m}{m}$.
+For every prime $p>k$ and $m\ge 1$, Lucas's theorem gives
+$\binom{2pm}{pm}\equiv\binom{2m}{m}\pmod p$ and
+$\binom{2pm}{pm+k}\equiv\binom{2m}{m}\binom{0}{k}=0\pmod p$, so
+$B_k(pm)\equiv e_m\pmod p$. For $0\le j<k$ and $m\ge 1$,
+\[
+  \binom{2m}{m+j}-\binom{2m}{m+j+1}
+  \;=\; \frac{2j+1}{m+j+1}\binom{2m}{m+j}
+  \;\le\; \frac{2j+1}{m+1}\binom{2m}{m}.
+\]
+Summing $j=0,\dots,k-1$ telescopes to
+\[
+  B_k(m) \;\le\; \frac{k^2}{m+1}\binom{2m}{m} \;=\; \frac{k^2}{m+1}\,e_m,
+\]
+so $e_m/B_k(m)\ge (m+1)/k^2\to\infty$, and \cref{thm:obstruction} applies.
+
+\medskip
+\noindent\emph{(4) Motzkin numbers.}
+Let $T_m=\sum_{j=0}^{\lfloor m/2\rfloor}\binom{m}{2j}\binom{2j}{j}=[t^0](t^{-1}+1+t)^m$
+be the central trinomial coefficient. Clearly $1\le M_n\le T_n\le 3^n$ for all
+$n\ge 0$. For every odd prime $p$ and $m\ge 1$, Lucas's theorem forces
+$\binom{pm}{2j}\equiv 0\pmod p$ whenever $p\nmid 2j$; since $p$ is odd, only
+$j=pi$ survives, and $C_{pi}\equiv\binom{2i}{i}\pmod p$ (including $i=0$), so
+\[
+  M_{pm} \;\equiv\; \sum_{i=0}^{\lfloor m/2\rfloor}\binom{pm}{2pi}C_{pi}
+  \;\equiv\; \sum_{i=0}^{\lfloor m/2\rfloor}\binom{m}{2i}\binom{2i}{i} \;=\; T_m \pmod p.
+\]
+Write $T(m,r)=[t^r](t^{-1}+1+t)^m$ ($r\in\Z$). Then $T(m,-r)=T(m,r)$, and
+induction on $m$ via $T(m+1,r)=T(m,r-1)+T(m,r)+T(m,r+1)$ yields
+$T(m,r)\ge T(m,r+1)$ for all $r\ge 0$. By the termwise identity
+\[
+  (m+1)M_m \;=\; \sum_{j=0}^{\lfloor m/2\rfloor}\frac{m+1}{j+1}\binom{m}{2j}\binom{2j}{j}
+  \;=\; \sum_{j=0}^{\lfloor m/2\rfloor}\binom{m+1}{2j+1}\binom{2j+1}{j}
+  \;=\; T(m+1,1),
+\]
+we obtain $(m+1)M_m = T(m,0)+T(m,1)+T(m,2) \le 3T(m,0) = 3T_m$, so
+$T_m/M_m\ge (m+1)/3\to\infty$. \cref{thm:obstruction} applies.
+\end{proof}

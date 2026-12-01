@@ -1,0 +1,128 @@
+\section{The Last-Exit Queue Injection and Proof of Theorem~A}\label{sec:injection}
+
+Vertexwise concatenation $(q^{(1)}\mathbin{\Vert} q^{(2)})_w = q^{(1)}_w\mathbin{\Vert} q^{(2)}_w$
+combines balanced queue families on $V$ additively in weight.
+
+\begin{lemma}[Balanced-queue filler]\label{lem:filler}
+\lean{GarrabrantPakCatalan.exists_balancedQueue_filler}\leanok
+\uses{lem:det-support}
+Let $V\subseteq E$ and $b\in\Newt(Q_V)\cap\N^k$. If there exists $n_0\in\N$ with
+$b\le n_0\one$ and $\mathrm{BQ}_V(n_0\one-b)>0$, then there exist $t_J\in\N$ and
+a balanced queue family $J$ on $V$ with $\operatorname{wt}(J)=b+t_J\one$.
+\end{lemma}
+
+\begin{proof}\leanok
+Write $Db=\sum_{r=1}^D f_r$ with $D\ge 1$ and $f_r\in\supp(Q_V)$. By
+\cref{lem:det-support}, concatenating $D$ balanced queues of weights $f_r$ gives
+weight $Db$; appending $D-1$ copies of a balanced queue of weight $n_0\one-b$
+yields weight $Db+(D-1)(n_0\one-b)=b+(D-1)n_0\one$.
+\end{proof}
+
+\begin{lemma}[BEST / last-exit queue injection]\label{lem:injection}
+\lean{GarrabrantPakCatalan.last_exit_queue_injection}\leanok
+\uses{def:automaton,def:balanced-queue}
+Let $V\subseteq U\subseteq E$, let $T$ be a walk in $U$ from $u$ to $v$ of
+weight $d\one$ with exact edge support $U$, and let $J$ be a balanced queue
+family on $V$ of weight $b+t_J\one$. Then for every $n\in\N$ with $b\le n\one$,
+\[
+  \mathrm{BQ}_V(n\one - b) \;\le\; \mathrm{walk}_E\bigl(u,v;\,(n+t_J+d)\one\bigr).
+\]
+\end{lemma}
+
+\begin{proof}\leanok
+Let $T_w$ be the ordered list of outgoing edges of $T$ at $w\in\mathcal{Q}$. For
+any balanced queue family $L$ on $V$ of weight $n\one-b$, form
+$\mathrm{comb}_w = L_w\mathbin{\Vert} J_w\mathbin{\Vert} T_w$ and trace a walk
+greedily from $u$ by popping the first unused edge from the current vertex's
+list until that list is empty.
+
+We verify by the BEST / last-exit argument
+\cite{TutteSmith1941,vanAardenneEhrenfestDeBruijn1951} that this walk uses
+every edge of $\mathrm{comb}$ and ends at $v$. Since $L$ and $J$ are balanced,
+the net degrees of $\mathrm{comb}$ match those of $T$, so throughout the greedy
+walk the unused edges satisfy
+\[
+  \mathrm{out}_{\mathrm{rem}}(w)+[w=v] \;=\; \mathrm{in}_{\mathrm{rem}}(w)+[w=x]
+\]
+at the current vertex $x$. Upon stopping at $x$ with $\mathrm{out}_{\mathrm{rem}}(x)=0$,
+plugging $w=x$ forces $x=v$ and $\mathrm{in}_{\mathrm{rem}}(v)=0$; hence the
+remaining edges are balanced everywhere and $\mathrm{out}_{\mathrm{rem}}(v)=0$.
+
+Suppose unused edges remain. Whenever $\mathrm{out}_{\mathrm{rem}}(w)>0$, we
+have $w\ne v$, and every edge of $L_w$ or $J_w$ lies in $V\subseteq U=\supp(T)$,
+so $T$ exits $w$ and $T_w$ is nonempty. Because $T_w$ sits at the tail of
+$\mathrm{comb}_w$, its final edge $e_{\mathrm{last}}(w)=T_{\tau(w)}$ (at the
+last step index $\tau(w)$ where $T$ exits $w$) is still unused.
+
+Choose $w$ with $\mathrm{out}_{\mathrm{rem}}(w)>0$ maximizing $\tau(w)$, and let
+$w'=\mathrm{dst}(e_{\mathrm{last}}(w))$. Then $\mathrm{in}_{\mathrm{rem}}(w')>0$,
+so by balance $\mathrm{out}_{\mathrm{rem}}(w')>0$, whence $w'\ne v$. Thus $T$
+does not terminate at $w'$ after step $\tau(w)$, so $T$ exits $w'$ at step
+$\tau(w)+1$, giving $\tau(w')\ge\tau(w)+1>\tau(w)$, a contradiction.
+
+Hence all edges of $\mathrm{comb}$ are traversed, yielding a walk from $u$ to
+$v$ of weight $(n\one-b)+(b+t_J\one)+d\one=(n+t_J+d)\one$. Recording the
+outgoing edges of this walk at each vertex $w$ recovers
+$L_w\mathbin{\Vert}(J_w\mathbin{\Vert} T_w)$, and stripping the fixed suffix
+$J_w\mathbin{\Vert} T_w$ recovers $L$ uniquely (parallel edges are
+distinguishable).
+\end{proof}
+
+\begin{lemma}[Exponential-growth shift contradiction]\label{lem:growth}
+\lean{GarrabrantPakCatalan.exponential_shift_contradiction}\leanok
+Let $a:\N\to\N$ and $e:\N\to\Z$. There do not exist integers $C\ge 1$ and
+$K,T_0,N_0,N_1\in\N$ such that $1\le a_n\le C^n$ for all $n\ge N_1$,
+$e_m\le K\max_{0\le t\le T_0} a_{m+t}$ for all $m\ge N_0$, and for every
+$M\in\N$ there exists $N_2$ with $Ma_m\le e_m$ for all $m\ge N_2$.
+\end{lemma}
+
+\begin{proof}\leanok
+Set $B=2C^{T_0}\ge 2$, choose $N_2$ for $M=(K+1)B$, and let
+$N=\max(N_0,N_1,N_2)$. For every $n\ge N$,
+$(K+1)Ba_n\le e_n\le K\max_{0\le t\le T_0} a_{n+t}$, which (since $a_n\ge 1$
+and $B\ge 2$) yields $t\in\{1,\dots,T_0\}$ with $a_{n+t}\ge Ba_n$. Iterating
+$\ell$ times from $n_0=N$ produces $n_\ell\in[N,N+\ell T_0]$ with
+\[
+  2^\ell(C^{T_0})^\ell \;=\; B^\ell \;\le\; B^\ell a_N \;\le\; a_{n_\ell}
+  \;\le\; C^{n_\ell} \;\le\; C^N(C^{T_0})^\ell,
+\]
+so $2^\ell\le C^N$ for all $\ell\in\N$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:obstruction}]\leanok
+Suppose $\Delta(F)(n)=a_n$ for all $n\ge N_0$, with $F\in\cR_k$. By
+\cref{thm:automaton}, $F=F_A$ for a unit-edge automaton $A$. Let $\mathcal{A}$
+be the finite set of active triples $(u,v,U)$ with $\lambda(u),\gamma(v)\ge 1$
+that possess a witness walk $T_{u,v,U}$ from $u$ to $v$ of some positive
+diagonal weight $d_{u,v,U}\one$ ($d_{u,v,U}\ge 1$) and exact edge support $U$.
+Discarding inactive triples changes no positive diagonal term, so
+\cref{lem:cramer,lem:inclusion-exclusion} give, for all $n\ge\max(N_0,1)$,
+\[
+  a_n \;=\; \sum_{(u,v,U)\in\mathcal{A}} \sum_{V\subseteq U}
+  (-1)^{|U|-|V|}\lambda(u)\gamma(v)\,[z^{n\one}]\frac{\adj(I-M_V)_{u,v}}{Q_V(z)}.
+\]
+Applying \cref{lem:lifting} produces finitely many rationals $\alpha_c\in\Q$,
+indexed by $c=(u,v,U,V,b)$ with $(u,v,U)\in\mathcal{A}$, $V\subseteq U$, and
+$b\in\Newt(Q_V)\cap\N^k$, such that $e_m = \sum_c \alpha_c\,W_{Q_V,b}(m)$ for
+all $m\ge 1$.
+
+By \cref{thm:macmahon}, every column $W_{Q_V,b}(m)$ is nonnegative: it equals
+$\mathrm{BQ}_V(m\one-b)$ when $b\le m\one$ and $0$ otherwise. Discard columns
+that vanish for all $m\ge 1$. For each remaining $c=(u,v,U,V,b)$, pick
+$n_0\ge 1$ with $W_{Q_V,b}(n_0)>0$. By \cref{lem:filler,lem:injection}, there is
+a fixed shift $t_c=t_J+d_{u,v,U}\in\N$ such that for all $m\ge 1$,
+\[
+  0 \;\le\; W_{Q_V,b}(m) \;\le\; \mathrm{walk}_E\bigl(u,v;\,(m+t_c)\one\bigr)
+  \;\le\; \Delta(F_A)(m+t_c),
+\]
+using $\lambda(u)\gamma(v)\ge 1$ and nonnegativity of $F_A$.
+
+For $m\ge N_0$ we have $\Delta(F_A)(m+t_c)=a_{m+t_c}$. Although the coefficients
+$\alpha_c$ may be negative, each column is nonnegative, so choosing integers
+$K\ge\sum_c|\alpha_c|$ and $T_0=\max_c t_c$ yields
+\[
+  e_m \;\le\; \sum_c |\alpha_c|\,W_{Q_V,b}(m) \;\le\; K \max_{0\le t\le T_0} a_{m+t}
+  \qquad (m\ge\max(N_0,1)),
+\]
+contradicting \cref{lem:growth}.
+\end{proof}

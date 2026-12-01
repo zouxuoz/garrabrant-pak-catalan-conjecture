@@ -1,0 +1,81 @@
+\section*{Introduction}
+
+In \emph{Counting With Irrational Tiles} \cite{GarrabrantPak2014} (see also
+\cite{Garrabrant2015,Pak2018}), Garrabrant and Pak introduced the class $\cF$ of
+\emph{tile-counting functions}, counting tilings of a $1\times(n+\varepsilon)$
+rectangle by finitely many tiles of possibly irrational lengths, and proved
+(Main Theorem~3.4) that $\cF$ coincides with both the class $\cD$ of complete
+main diagonals of multivariate $\N$-rational formal power series and a class
+$\cB$ of positive binomial multisums.
+While the Catalan numbers $C_n = \frac{1}{n+1}\binom{2n}{n}$ are the diagonal of
+a \emph{signed} rational function---for example
+$C_n = [x^n y^n]\,\frac{1-2x}{(1-x)(1-x-y)}$, or via \cite{RowlandYassawi2015}---
+Garrabrant and Pak conjectured (\cite[Conjecture~4.6]{GarrabrantPak2014}) that
+\emph{the Catalan numbers $C_n$ are not a tile-counting function}, and showed
+(\cite[Propositions~4.7--4.9]{GarrabrantPak2014}) that asymptotics alone,
+congruences modulo any single modulus, or $p$-adic valuations at a single prime
+cannot settle it.
+We give an elementary obstruction combining congruences across \emph{infinitely
+many primes} with the positivity of a finite-state path presentation.
+
+\begin{theorem}[Cross-prime $\N$-rational diagonal obstruction]\label{thm:obstruction}
+\lean{GarrabrantPakCatalan.not_eventually_nrational_diagonal,GarrabrantPakCatalan.not_nrational_diagonal}\leanok
+\uses{thm:automaton,lem:lifting,lem:inclusion-exclusion,lem:cramer,thm:macmahon,lem:det-support,lem:filler,lem:injection,lem:growth}
+Let $a:\N\to\N$ and $e:\N\to\Z$ be sequences satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item there exist integers $C\ge 1$ and $N_1\in\N$ such that
+        $1\le a_n\le C^n$ for all $n\ge N_1$;
+  \item there are infinitely many primes $p$ such that
+        $a_{pm}\equiv e_m \pmod p$ for every integer $m\ge 1$;
+  \item $e_m / a_m \to \infty$ as $m\to\infty$ (equivalently, for every $M\in\N$
+        there exists $N_2$ such that $M a_m \le e_m$ for all $m\ge N_2$).
+\end{enumerate}
+Then $(a_n)$ is not eventually equal to the complete main diagonal of any
+$\N$-rational formal power series in any finite number of variables.
+In particular, $(a_n)\notin\cD$.
+\end{theorem}
+
+\begin{corollary}[Catalan, Fuss--Catalan, ballot, and Motzkin exclusions]\label{cor:applications}
+\lean{GarrabrantPakCatalan.catalan_not_nrational_diagonal,GarrabrantPakCatalan.catalan_not_eventually_nrational_diagonal,GarrabrantPakCatalan.fussCatalan_not_eventually_nrational_diagonal,GarrabrantPakCatalan.ballot_not_eventually_nrational_diagonal,GarrabrantPakCatalan.motzkin_not_eventually_nrational_diagonal}\leanok
+\uses{thm:obstruction}
+None of the following sequences is eventually equal to the complete main
+diagonal of any $\N$-rational formal power series in any finite number of
+variables (so none belongs to $\cD$, nor to $\cF=\cD=\cB$ by
+\textup{\cite[Main Theorem~3.4]{GarrabrantPak2014}}):
+\begin{enumerate}[label=(\arabic*)]
+  \item the Catalan numbers $C_n=\frac{1}{n+1}\binom{2n}{n}$, resolving
+        Garrabrant and Pak's Conjecture~4.6 via their Main Theorem~3.4;
+  \item the Fuss--Catalan numbers $C_r(n)=\frac{1}{(r-1)n+1}\binom{rn}{n}$ for
+        every integer $r\ge 2$;
+  \item the ballot differences $B_k(n)=\binom{2n}{n}-\binom{2n}{n+k}$ for every
+        integer $k\ge 1$ (counting $\pm 1$ walks of length $2n$ from $0$ to $0$
+        staying strictly above $-k$);
+  \item the Motzkin numbers $M_n=\sum_{j=0}^{\lfloor n/2\rfloor}\binom{n}{2j}C_j$.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Scope]
+What we prove unconditionally---and formalize end-to-end in Lean~4---is exclusion
+from $\cD$ (allowing finitely many initial modifications); the deduction
+$(C_n)\notin\cF$ and $(C_n)\notin\cB$ cites the inclusion
+$\cF,\cB\subseteq\cD$ from \cite[Main Theorem~3.4]{GarrabrantPak2014}.
+Because hypotheses~(ii)--(iii) are not invariant under asymptotic equivalence,
+\cref{thm:obstruction} does not settle whether some $f\in\cF$ satisfies
+$f(n)\sim C_n$; the congruence examples of
+\cite[Propositions~4.8--4.9]{GarrabrantPak2014} have $e_m=\binom{2m}{m}\le f(m)$,
+violating~(iii). Signed rational diagonals (and unrestricted multiple binomial
+sums \cite{BostanLairezSalvy2017}) evade the witness-walk injection of
+\cref{lem:injection}.
+\end{remark}
+
+\paragraph{Roadmap.}
+\cref{sec:automaton} puts any $F\in\cR_k$ into unit-edge automaton normal form
+without $\varepsilon$-transitions. \cref{sec:lifting} lifts cross-prime
+congruences of finite rational sums via the Cartier operator $\Lambda_0$ into
+Newton-polytope columns $W_{Q,b}(m)=[z^{m\one-b}]Q(z)^{-1}$.
+\cref{sec:macmahon} decomposes $\Delta(F_A)$ by exact edge support and
+identifies $[z^s]\det(I-M_V)^{-1}$ with balanced edge-queue families via
+MacMahon's Master Theorem. \cref{sec:injection} injects each nonzero column into
+a fixed shift of $\Delta(F_A)$ by the BEST / last-exit argument, contradicting
+$e_m/a_m\to\infty$ against $1\le a_n\le C^n$. \cref{sec:applications} proves
+\cref{cor:applications} via Lucas's theorem.

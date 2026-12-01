@@ -1,0 +1,31 @@
+% Standalone preprint layout. Build with `leanblueprint pdf`.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{upref}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\linespread{1.08}
+\setlist[enumerate]{font=\normalfont, itemsep=3pt, topsep=4pt}
+\setlist[itemize]{itemsep=3pt, topsep=4pt}
+
+\input{preamble/common}
+\input{preamble/print}
+\title{\vspace{-1.6em}A cross-prime obstruction to $\mathbb{N}$-rational diagonals\\and a conjecture of Garrabrant and Pak}
+\author{Vladimir Osipov}
+\date{December 1, 2026}
+
+\begin{document}
+\input{chapter/main}
+{\small
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}
+\bibliography{references}
+}
+\end{document}

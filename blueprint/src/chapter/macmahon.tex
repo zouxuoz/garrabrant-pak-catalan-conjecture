@@ -1,0 +1,107 @@
+\section{Exact-Support Partition and MacMahon's Master Theorem}\label{sec:macmahon}
+
+Fix a unit-edge automaton
+$A=(\mathcal{Q},E,\mathrm{src},\mathrm{dst},\mathrm{var},\lambda,\gamma)$ in $k$
+variables. For each $V\subseteq E$, define the monomial adjacency matrix
+$M_V\in\Z[z_1,\dots,z_k]^{\mathcal{Q}\times\mathcal{Q}}$ by
+\[
+  (M_V)_{u,v} \;=\; \sum_{\substack{e\in V\\ \mathrm{src}(e)=u,\;\mathrm{dst}(e)=v}} z_{\mathrm{var}(e)},
+\]
+and set $Q_V=\det(I-M_V)\in\Z[z_1,\dots,z_k]$. For $U\subseteq E$, let
+$\mathrm{exact}_U(u,v;s)$ count walks from $u$ to $v$ of weight $s$ whose exact
+set of traversed edges equals $U$.
+
+\begin{lemma}[Unreduced Cramer representation]\label{lem:cramer}
+\lean{GarrabrantPakCatalan.det_one_sub_adjMatrix_coeff_zero,GarrabrantPakCatalan.walkCount_eq_coeff_adjugate_mul_inv}\leanok
+\uses{def:automaton}
+For all $V\subseteq E$, $u,v\in\mathcal{Q}$, and $s\in\N^k$, we have $Q_V(0)=1$
+and
+\[
+  \mathrm{walk}_V(u,v;s) \;=\; [z^s]\,\frac{\adj(I-M_V)_{u,v}}{Q_V(z)}.
+\]
+\end{lemma}
+
+\begin{proof}\leanok
+Since $M_V(0)=0$, $Q_V(0)=1$. Splitting nonempty walks in $V$ at their first
+edge gives $(I-M_V)W=I$ for $W_{u,v}(z)=\sum_s\mathrm{walk}_V(u,v;s)z^s$ in
+$\Z\fps{z_1,\dots,z_k}^{\mathcal{Q}\times\mathcal{Q}}$; left-multiplying by
+$\adj(I-M_V)$ yields $Q_V W=\adj(I-M_V)$.
+\end{proof}
+
+\begin{lemma}[Exact-support inclusion-exclusion]\label{lem:inclusion-exclusion}
+\lean{GarrabrantPakCatalan.walkCount_univ_eq_sum_exactWalkCount,GarrabrantPakCatalan.exactWalkCount_eq_alternating_sum}\leanok
+\uses{def:automaton}
+For all $u,v\in\mathcal{Q}$, $U\subseteq E$, and $s\in\N^k$,
+\begin{align*}
+  \mathrm{walk}_E(u,v;s) &\;=\; \sum_{U\subseteq E}\mathrm{exact}_U(u,v;s), \\
+  \mathrm{exact}_U(u,v;s) &\;=\; \sum_{V\subseteq U}(-1)^{|U|-|V|}\,\mathrm{walk}_V(u,v;s).
+\end{align*}
+\end{lemma}
+
+\begin{proof}\leanok
+The first identity partitions walks by exact edge support; the second is
+M\"obius inversion of $\mathrm{walk}_V(u,v;s)=\sum_{W\subseteq V}\mathrm{exact}_W(u,v;s)$.
+\end{proof}
+
+\begin{definition}[Balanced edge queues]\label{def:balanced-queue}
+\lean{GarrabrantPakCatalan.BalancedQueue,GarrabrantPakCatalan.BalancedQueue.weight,GarrabrantPakCatalan.balancedQueueCount}\leanok
+\uses{def:automaton}
+A \emph{balanced queue family} on $V\subseteq E$ is a tuple
+$q=(q_w)_{w\in\mathcal{Q}}$ assigning to each $w\in\mathcal{Q}$ an ordered list
+$q_w$ of edges in $V$ with $\mathrm{src}(e)=w$ such that, for every
+$v\in\mathcal{Q}$, the total number of occurrences across all lists with
+$\mathrm{dst}(e)=v$ equals $|q_v|$. Its weight is
+$\operatorname{wt}(q)=\sum_{w\in\mathcal{Q}}\sum_{e\in q_w}\mathbf{e}_{\mathrm{var}(e)}\in\N^k$.
+Write $\mathrm{BQ}_V(s)$ for the number of balanced queue families on $V$ of
+weight $s$.
+\end{definition}
+
+\begin{theorem}[MacMahon's Master Theorem for balanced queues]\label{thm:macmahon}
+\lean{GarrabrantPakCatalan.macMahon_balancedQueue}\leanok
+\uses{def:balanced-queue,lem:cramer}
+For every $V\subseteq E$ and every $s\in\N^k$,
+\[
+  [z^s]\,\frac{1}{\det(I-M_V)} \;=\; \mathrm{BQ}_V(s).
+\]
+\end{theorem}
+
+\begin{lemma}[Determinant support]\label{lem:det-support}
+\lean{GarrabrantPakCatalan.det_one_sub_adjMatrix_support_balanced}\leanok
+\uses{def:balanced-queue,thm:macmahon}
+Every $s\in\supp(\det(I-M_V))$ is the weight of a balanced queue family on $V$.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{thm:macmahon,lem:det-support}]\leanok
+This is MacMahon's Master Theorem \cite{MacMahon1915} in graph form, proved
+via the Foata--Zeilberger involution \cite{Zeilberger1985}. By Leibniz's formula,
+\[
+  [z^s]\,Q_V \;=\; \sum_{\substack{c=(S,\sigma,(e_w)_{w\in S})\\ \operatorname{wt}(c)=s}}
+  (-1)^{|S|}\operatorname{sgn}(\sigma),
+\]
+summed over vertex-disjoint directed cycle covers $c$ on $V$
+($S\subseteq\mathcal{Q}$, $\sigma\in\mathfrak{S}_{\mathcal{Q}}$ fixing
+$\mathcal{Q}\setminus S$, and $e_w\in V$ from $w$ to $\sigma(w)$). Placing
+$[e_w]$ at $w\in S$ and $[]$ outside $S$ gives a balanced queue family of
+weight $\operatorname{wt}(c)$, proving \cref{lem:det-support}.
+
+For \cref{thm:macmahon}, set $B_V(z)=\sum_s\mathrm{BQ}_V(s)z^s$; we show
+$Q_V B_V=1$. At $s=0$ only the empty pair contributes $+1$. Fix $s\ne 0$ and a
+linear order on $\mathcal{Q}$. On pairs $(c,q)$ of a cycle cover $c$ and a
+balanced queue family $q$ with $\operatorname{wt}(c)+\operatorname{wt}(q)=s$,
+weighted by $(-1)^{|S|}\operatorname{sgn}(\sigma)$, let $v_0$ be the smallest
+active vertex ($v_0\in S$ or $q_{v_0}\ne []$).
+
+Starting at $v_0$, follow the head edges of $q$ (existing at every entered
+vertex by balance) until first either:
+\begin{enumerate}[label=(\Alph*)]
+  \item hitting $u\in S$ (possibly $u=v_0$ at step $0$): remove the cycle
+        $\gamma$ of $\sigma$ containing $u$ from $c$, and prepend each edge of
+        $\gamma$ to the front of $q_w$ ($w\in V(\gamma)$); or
+  \item repeating a visited vertex $u$ while avoiding $S$: pop the head edges of
+        the resulting simple cycle $\gamma$ from $q$ and adjoin $\gamma$ to $c$.
+\end{enumerate}
+Since every vertex of $\gamma$ is active ($\ge v_0$), both $v_0$ and the prefix
+before $u$ are preserved. Thus (A) and (B) are weight-preserving mutual inverses
+multiplying the sign by $(-1)^{|\gamma|}(-1)^{|\gamma|-1}=-1$, so
+$[z^s](Q_V B_V)=0$.
+\end{proof}

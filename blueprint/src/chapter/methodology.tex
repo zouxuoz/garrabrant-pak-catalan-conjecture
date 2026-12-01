@@ -1,0 +1,20 @@
+\section*{Acknowledgments and Note on Methodology}
+
+This project was developed with assistance from AI systems: GPT-6.2 Astra Ultra
+was used for proof discovery and Lean~4 formalization, Claude Fable 5.2 for
+independent adversarial mathematical auditing, and Gemini 4 Neon for
+coordination, blueprint and paper construction, and verification.
+
+All steps of the general cross-prime $\N$-rational diagonal obstruction theorem
+(\cref{thm:obstruction}) and its Catalan, Fuss--Catalan, ballot, and Motzkin
+corollaries (\cref{cor:applications}) are formalized end-to-end in Lean~4 with
+Mathlib, with zero \texttt{sorry} placeholders and zero axioms beyond standard
+Lean foundations (\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}). The external deduction from membership exclusion in $\cD$
+to irrational tile-counting functions $\cF$ cites Garrabrant and Pak's Main
+Theorem~3.4 ($\cF=\cD=\cB$, specifically $\cF\subseteq\cD$
+\cite{GarrabrantPak2014}). The Lean~4 formalization repository is available upon
+request and will be made public upon publication or arXiv posting.
+
+The author directed the project and takes full responsibility for the
+correctness of all definitions, claims, proofs, artifacts, and presentation.

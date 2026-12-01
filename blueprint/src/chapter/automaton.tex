@@ -1,0 +1,90 @@
+\section{Preliminaries and Unit-Edge Automaton Normal Form}\label{sec:automaton}
+
+Following Garrabrant and Pak \cite[\S3.2]{GarrabrantPak2014}, write
+$\N\fps{x_1,\dots,x_k}$ for formal power series in $k\in\N$ commuting variables
+over $\N$, and set $\one=(1,\dots,1)\in\N^k$. When $F\in\N\fps{x_1,\dots,x_k}$
+has zero constant term ($[1]F=0$), its \emph{proper Kleene star}
+\[
+  F^* \;=\; \sum_{m=0}^{\infty} F^m \;\in\; \N\fps{x_1,\dots,x_k}
+\]
+has finite coefficient sums (only $m\le\sum_{j=1}^k s_j$ contributes to
+$[x^s]F^*$) and equals $(1-F)^{-1}$ in $\Z\fps{x_1,\dots,x_k}$.
+
+\begin{definition}[$\N$-rational series and diagonals]\label{def:nrational}
+\lean{GarrabrantPakCatalan.nrationalStar,GarrabrantPakCatalan.IsNRational,GarrabrantPakCatalan.mainDiagonal,GarrabrantPakCatalan.IsNRationalDiagonal,GarrabrantPakCatalan.IsEventuallyNRationalDiagonal}\leanok
+The class $\cR_k\subseteq\N\fps{x_1,\dots,x_k}$ is the smallest class containing
+$0,x_1,\dots,x_k$ and closed under $+$, $\cdot$, and proper Kleene star
+$F\mapsto F^*$ when $[1]F=0$ (so $1=0^*\in\cR_k$). The \emph{complete main
+diagonal} of $F\in\N\fps{x_1,\dots,x_k}$ is
+\[
+  \Delta(F)(n) \;=\; [x_1^n\cdots x_k^n]\,F(x_1,\dots,x_k) \qquad (n\in\N).
+\]
+A sequence $a:\N\to\N$ belongs to $\cD$ if $a=\Delta(F)$ for some $k\in\N$ and
+$F\in\cR_k$,\footnote{Garrabrant and Pak \cite[\S3.2]{GarrabrantPak2014} take
+$k\ge 1$; allowing $k=0$ adds only constant sequences, which already arise at
+$k=1$ from $c/(1-x_1)$, leaving $\cD$ unchanged.}
+and is \emph{eventually an $\N$-rational diagonal} if $\Delta(F)(n)=a_n$ for all
+$n\ge N_0$ for some $N_0\in\N$.
+\end{definition}
+
+\begin{definition}[Unit-edge automaton]\label{def:automaton}
+\lean{GarrabrantPakCatalan.UnitAutomaton,GarrabrantPakCatalan.Walk,GarrabrantPakCatalan.walkCount,GarrabrantPakCatalan.UnitAutomaton.series}\leanok
+A \emph{unit-edge automaton} $A$ in $k$ variables is a tuple
+$(\mathcal{Q},E,\mathrm{src},\mathrm{dst},\mathrm{var},\lambda,\gamma)$
+consisting of finite sets of states $\mathcal{Q}$ and directed edges $E$,
+endpoint maps $\mathrm{src},\mathrm{dst}:E\to\mathcal{Q}$, edge labels
+$\mathrm{var}:E\to\{1,\dots,k\}$, and multiplicities
+$\lambda,\gamma:\mathcal{Q}\to\N$. Parallel edges remain distinguishable
+elements of $E$.
+
+For $V\subseteq E$ and $u,v\in\mathcal{Q}$, write $\mathrm{walk}_V(u,v;s)$ for
+the number of walks $(e_1,\dots,e_L)\in V^L$ from $u$ to $v$ of weight
+$\sum_{r=1}^L \mathbf{e}_{\mathrm{var}(e_r)}=s$ (necessarily $L=|s|=\sum_j s_j$,
+with $u=v$ if $L=0$). The generating series of $A$ is
+\[
+  F_A(x) \;=\; \sum_{s\in\N^k}\Bigl(\sum_{u,v\in\mathcal{Q}}\lambda(u)\gamma(v)\,\mathrm{walk}_E(u,v;s)\Bigr)x^s.
+\]
+\end{definition}
+
+\begin{theorem}[Kleene--Sch\"utzenberger normal form]\label{thm:automaton}
+\lean{GarrabrantPakCatalan.exists_unitAutomaton_of_isNRational,GarrabrantPakCatalan.isNRational_of_unitAutomaton,GarrabrantPakCatalan.isNRational_iff_exists_unitAutomaton}\leanok
+\uses{def:nrational,def:automaton}
+A series $F\in\N\fps{x_1,\dots,x_k}$ belongs to $\cR_k$ if and only if $F=F_A$
+for some unit-edge automaton $A$ in $k$ variables.
+\end{theorem}
+
+\begin{proof}\leanok
+This is the commutative image of the Kleene--Sch\"utzenberger theorem
+\cite{BerstelReutenauer2011}. Directly, unit-edge automata correspond to triples
+$(\lambda,M,\gamma)$ with $\lambda,\gamma\in\N^q$ and homogeneous linear
+$M\in\N[x_1,\dots,x_k]^{q\times q}$ via $F_A=\lambda(I-M)^{-1}\gamma$ (realizing
+each linear coefficient $m_{uv,i}$ by $m_{uv,i}$ parallel $x_i$-edges $u\to v$).
+We construct $(\lambda,M,\gamma)$ inductively on $F\in\cR_k$:
+\begin{itemize}
+  \item \emph{Generators and addition:} $0$ uses $q=0$; $x_i$ uses $q=2$ with a
+        single $x_i$-edge; addition takes the block-diagonal direct sum.
+  \item \emph{Multiplication:} for $(\lambda_A,M_A,\gamma_A)$ and
+        $(\lambda_B,M_B,\gamma_B)$, set
+        \[
+          M = \begin{pmatrix} M_A & M_A\gamma_A\lambda_B \\ 0 & M_B \end{pmatrix},
+          \qquad
+          \lambda = \bigl(\lambda_A,\; (\lambda_A\gamma_A)\lambda_B\bigr),
+          \qquad
+          \gamma = \begin{pmatrix} 0 \\ \gamma_B \end{pmatrix}.
+        \]
+        Since $(I-M_A)^{-1}M_A + I = (I-M_A)^{-1}$, this yields
+        $\lambda(I-M)^{-1}\gamma = F_A F_B$.
+  \item \emph{Proper Kleene star:} when $[1]F=\lambda_A\gamma_A=0$, set
+        $M_+ = M_A + M_A\gamma_A\lambda_A$, $N=(I-M_A)^{-1}$, and
+        $N_+=(I-M_+)^{-1}$. From $N_+ = N + N M_A\gamma_A\lambda_A N_+$ and
+        $\lambda_A N M_A\gamma_A = \lambda_A(N-I)\gamma_A = F$, the series
+        $S=\lambda_A N_+\gamma_A$ satisfies $S = F + FS$, so $1+S = F^*$;
+        adjoining one isolated state with $\lambda=\gamma=1$ realizes $F^*$.
+\end{itemize}
+Conversely, given $A$, Kleene state elimination on nonempty walks whose
+internal vertices lie in $\{0,\dots,m-1\}$ satisfies
+\[
+  R_{m+1}(u,v) \;=\; R_m(u,v) + R_m(u,m)\,R_m(m,m)^*\,R_m(m,v),
+\]
+with $[1]R_m(m,m)=0$ because all walks are nonempty. Hence $F_A\in\cR_k$.
+\end{proof}
