@@ -16,7 +16,8 @@ The author directed the project and takes full responsibility for the correctnes
 A self-contained Lean 4 formalization and LaTeX preprint/blueprint
 proving an elementary **cross-prime obstruction** to complete main diagonals of
 multivariate $\mathbb{N}$-rational formal power series, resolving
-**Garrabrant and Pak's Conjecture 4.6** (`arXiv:1407.8222`).
+**Garrabrant and Pak's Conjecture 4.6** (`arXiv:1407.8222`; Problem A28 in
+R. P. Stanley's *Catalan Numbers*, Cambridge University Press, 2015).
 
 ## Main results
 
@@ -27,13 +28,14 @@ multivariate $\mathbb{N}$-rational formal power series, resolving
    $e_m / a_m \to \infty$, then $(a_n)$ is **not** eventually equal to the complete main
    diagonal of any $\mathbb{N}$-rational formal power series in any finite number of
    variables (in particular, $(a_n) \notin \mathcal{D}$).
-2. **Catalan numbers and Garrabrant–Pak Conjecture 4.6** (`catalan_not_nrational_diagonal`,
+2. **Catalan numbers, Garrabrant–Pak Conjecture 4.6, and Stanley Problem A28** (`catalan_not_nrational_diagonal`,
    `catalan_not_eventually_nrational_diagonal`):
    Since $C_{pm} \equiv \binom{2m}{m} = (m+1)C_m \pmod p$ for every prime $p$ and $m \ge 1$,
    the Catalan sequence $(C_n)$ does not lie in $\mathcal{D}$ (even after finitely many changes).
    Combined with Garrabrant and Pak's Main Theorem 3.4 ($\mathcal{F} = \mathcal{D} = \mathcal{B}$
-   in `arXiv:1407.8222`), the Catalan numbers are not an irrational tile-counting function
-   ($(C_n) \notin \mathcal{F}$) and not in their positive binomial multisum class
+   in `arXiv:1407.8222`), this resolves Conjecture 4.6 (Problem A28 in Stanley's
+   *Catalan Numbers*, 2015): the Catalan numbers are not an irrational tile-counting
+   function ($(C_n) \notin \mathcal{F}$) and not in their positive binomial multisum class
    ($(C_n) \notin \mathcal{B}$).
 3. **Additional combinatorial corollaries** (all formalized end-to-end in Lean 4):
    - **Fuss–Catalan numbers** $C_r(n) = \frac{1}{(r-1)n+1}\binom{rn}{n}$ for every $r \ge 2$
